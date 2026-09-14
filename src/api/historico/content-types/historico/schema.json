@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "historicos",
+  "info": {
+    "singularName": "historico",
+    "pluralName": "historicos",
+    "displayName": "historico"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "tempoAtual": {
+      "type": "decimal"
+    },
+    "assistido": {
+      "type": "boolean"
+    },
+    "users_permissions_user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "historicos"
+    },
+    "episodio": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::episodio.episodio",
+      "inversedBy": "historicos"
+    },
+    "duracao": {
+      "type": "integer"
+    },
+    "percentual": {
+      "type": "decimal"
+    },
+    "ultimaVisualizacao": {
+      "type": "datetime"
+    }
+  }
+}

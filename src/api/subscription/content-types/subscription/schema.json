@@ -1,0 +1,86 @@
+{
+  "kind": "collectionType",
+  "collectionName": "subscriptions",
+  "info": {
+    "singularName": "subscription",
+    "pluralName": "subscriptions",
+    "displayName": "Subscription"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "provider": {
+      "type": "enumeration",
+      "enum": [
+        "stripe",
+        "mercadopago",
+        "manual"
+      ]
+    },
+    "providerCustomerId": {
+      "type": "string"
+    },
+    "providerSubscriptionId": {
+      "type": "string",
+      "unique": true
+    },
+    "subscriptionStatus": {
+      "type": "enumeration",
+      "enum": [
+        "pending",
+        "active",
+        "trialing",
+        "past_due",
+        "canceled",
+        "expired",
+        "unpaid"
+      ]
+    },
+    "currentPeriodStart": {
+      "type": "datetime"
+    },
+    "currentPeriodEnd": {
+      "type": "datetime"
+    },
+    "cancelAtPeriodEnd": {
+      "type": "boolean"
+    },
+    "canceledAt": {
+      "type": "datetime"
+    },
+    "endedAt": {
+      "type": "datetime"
+    },
+    "metadata": {
+      "type": "json"
+    },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "subscriptions"
+    },
+    "plan": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::plan.plan",
+      "inversedBy": "subscriptions"
+    },
+    "price": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::plan-price.plan-price",
+      "inversedBy": "subscriptions"
+    },
+    "orderId": {
+      "type": "string",
+      "unique": true
+    },
+    "orderCode": {
+      "type": "string",
+      "unique": true
+    }
+  }
+}

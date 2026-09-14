@@ -1,0 +1,27 @@
+{
+  "kind": "collectionType",
+  "collectionName": "dislikes",
+  "info": {
+    "singularName": "dislike",
+    "pluralName": "dislikes",
+    "displayName": "dislike"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "episodio": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::episodio.episodio",
+      "inversedBy": "dislikes"
+    },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "dislikes"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "kind": "collectionType",
+  "collectionName": "keywords",
+  "info": {
+    "singularName": "keyword",
+    "pluralName": "keywords",
+    "displayName": "keyword"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": false
+    }
+  },
+  "attributes": {
+    "nome": {
+      "type": "string"
+    },
+    "tmdbIdKeyword": {
+      "type": "integer",
+      "unique": true
+    },
+    "anime": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::anime.anime",
+      "inversedBy": "keywords"
+    }
+  }
+}

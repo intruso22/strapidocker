@@ -1,0 +1,68 @@
+{
+  "kind": "collectionType",
+  "collectionName": "plan_prices",
+  "info": {
+    "singularName": "plan-price",
+    "pluralName": "plan-prices",
+    "displayName": "Plan Price"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "plan": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::plan.plan",
+      "inversedBy": "plan_prices"
+    },
+    "amount": {
+      "type": "decimal"
+    },
+    "currency": {
+      "type": "enumeration",
+      "enum": [
+        "BRL",
+        "USD"
+      ]
+    },
+    "interval": {
+      "type": "enumeration",
+      "enum": [
+        "month",
+        "year",
+        "lifetime"
+      ]
+    },
+    "intervalCount": {
+      "type": "integer"
+    },
+    "provider": {
+      "type": "enumeration",
+      "enum": [
+        "stripe",
+        "mercadopago",
+        "manual"
+      ]
+    },
+    "providerProductId": {
+      "type": "string"
+    },
+    "providerPriceId": {
+      "type": "string"
+    },
+    "active": {
+      "type": "boolean"
+    },
+    "subscriptions": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::subscription.subscription",
+      "mappedBy": "price"
+    }
+  }
+}

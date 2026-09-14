@@ -1,0 +1,44 @@
+{
+  "kind": "collectionType",
+  "collectionName": "organizations",
+  "info": {
+    "singularName": "organization",
+    "pluralName": "organizations",
+    "displayName": "organization"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nome": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "nome"
+    },
+    "descricao": {
+      "type": "blocks"
+    },
+    "cover": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "ordem": {
+      "type": "integer"
+    },
+    "isAtivo": {
+      "type": "boolean"
+    },
+    "avatars": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::avatar.avatar",
+      "mappedBy": "organization"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "kind": "collectionType",
+  "collectionName": "episodios",
+  "info": {
+    "singularName": "episodio",
+    "pluralName": "episodios",
+    "displayName": "episodio"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "codigo": {
+      "type": "string",
+      "unique": true
+    },
+    "slug": {
+      "type": "uid"
+    },
+    "titulo": {
+      "type": "string"
+    },
+    "descricao": {
+      "type": "text"
+    },
+    "numero": {
+      "type": "biginteger"
+    },
+    "temp": {
+      "type": "biginteger"
+    },
+    "qualidade": {
+      "type": "string"
+    },
+    "thumbUrl": {
+      "type": "string"
+    },
+    "videoUrl": {
+      "type": "string"
+    },
+    "lang": {
+      "type": "string"
+    },
+    "anime": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::anime.anime",
+      "inversedBy": "episodios"
+    },
+    "duracao": {
+      "type": "integer"
+    },
+    "data": {
+      "type": "date"
+    },
+    "likes": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::like.like",
+      "mappedBy": "episodio"
+    },
+    "dislikes": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::dislike.dislike",
+      "mappedBy": "episodio"
+    },
+    "views": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::view.view",
+      "mappedBy": "episodio"
+    },
+    "visualizacoes": {
+      "type": "integer"
+    },
+    "duracaoFilme": {
+      "type": "integer"
+    },
+    "historicos": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::historico.historico",
+      "mappedBy": "episodio"
+    }
+  }
+}

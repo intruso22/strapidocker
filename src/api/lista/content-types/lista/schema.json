@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "listas",
+  "info": {
+    "singularName": "lista",
+    "pluralName": "listas",
+    "displayName": "lista"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "titulo": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "titulo"
+    },
+    "publica": {
+      "type": "boolean"
+    },
+    "usuario": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "listas"
+    },
+    "anime": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::anime.anime",
+      "inversedBy": "listas"
+    }
+  }
+}

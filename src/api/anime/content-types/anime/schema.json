@@ -1,0 +1,85 @@
+{
+  "kind": "collectionType",
+  "collectionName": "animes",
+  "info": {
+    "singularName": "anime",
+    "pluralName": "animes",
+    "displayName": "anime"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "slug": {
+      "type": "uid"
+    },
+    "titulo": {
+      "type": "string"
+    },
+    "novo": {
+      "type": "string"
+    },
+    "desc": {
+      "type": "text"
+    },
+    "ano": {
+      "type": "biginteger"
+    },
+    "tipo": {
+      "type": "string"
+    },
+    "temp": {
+      "type": "biginteger"
+    },
+    "posterUrl": {
+      "type": "string"
+    },
+    "backdropUrl": {
+      "type": "string"
+    },
+    "codigo": {
+      "type": "string"
+    },
+    "episodios": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::episodio.episodio",
+      "mappedBy": "anime"
+    },
+    "totalEpisodios": {
+      "type": "integer"
+    },
+    "lancamento": {
+      "type": "date"
+    },
+    "tmdbId": {
+      "type": "integer",
+      "unique": true
+    },
+    "generos": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::genero.genero",
+      "mappedBy": "animes"
+    },
+    "keywords": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::keyword.keyword",
+      "mappedBy": "anime"
+    },
+    "favoritos": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::favorito.favorito",
+      "mappedBy": "anime"
+    },
+    "listas": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::lista.lista",
+      "mappedBy": "anime"
+    }
+  }
+}

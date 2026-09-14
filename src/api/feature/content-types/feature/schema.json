@@ -1,0 +1,47 @@
+{
+  "kind": "collectionType",
+  "collectionName": "features",
+  "info": {
+    "singularName": "feature",
+    "pluralName": "features",
+    "displayName": "feature"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "type": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "boolean",
+        "number",
+        "string",
+        "json"
+      ]
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
+    "plan_features": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::plan-feature.plan-feature",
+      "mappedBy": "feature"
+    },
+    "code": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    }
+  }
+}

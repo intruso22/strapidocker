@@ -1,0 +1,34 @@
+{
+  "kind": "collectionType",
+  "collectionName": "plan_features",
+  "info": {
+    "singularName": "plan-feature",
+    "pluralName": "plan-features",
+    "displayName": "Plan Feature"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "plan": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::plan.plan",
+      "inversedBy": "plan_features"
+    },
+    "feature": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::feature.feature",
+      "inversedBy": "plan_features"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "value": {
+      "type": "json"
+    }
+  }
+}
