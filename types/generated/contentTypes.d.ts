@@ -457,6 +457,10 @@ export interface ApiAnimeAnime extends Struct.CollectionTypeSchema {
     ano: Schema.Attribute.BigInteger;
     backdropUrl: Schema.Attribute.String;
     codigo: Schema.Attribute.String;
+    comentarios: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::comentario.comentario'
+    >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -523,6 +527,92 @@ export interface ApiAvatarAvatar extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiComentarioLikeComentarioLike
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'comentario_likes';
+  info: {
+    displayName: 'ComentarioLike';
+    pluralName: 'comentario-likes';
+    singularName: 'comentario-like';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    comentario: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::comentario.comentario'
+    > &
+      Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::comentario-like.comentario-like'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    usuario: Schema.Attribute.Relation<
+      'manyToOne',
+      'plugin::users-permissions.user'
+    > &
+      Schema.Attribute.Required;
+  };
+}
+
+export interface ApiComentarioComentario extends Struct.CollectionTypeSchema {
+  collectionName: 'comentarios';
+  info: {
+    displayName: 'comentario';
+    pluralName: 'comentarios';
+    singularName: 'comentario';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    anime: Schema.Attribute.Relation<'manyToOne', 'api::anime.anime'>;
+    autor: Schema.Attribute.Relation<
+      'manyToOne',
+      'plugin::users-permissions.user'
+    >;
+    comentario_likes: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::comentario-like.comentario-like'
+    >;
+    conteudo: Schema.Attribute.Text & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    deletado: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    editado: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    episodio: Schema.Attribute.Relation<'manyToOne', 'api::episodio.episodio'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::comentario.comentario'
+    > &
+      Schema.Attribute.Private;
+    parent: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::comentario.comentario'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    respostas: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::comentario.comentario'
+    >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiDislikeDislike extends Struct.CollectionTypeSchema {
   collectionName: 'dislikes';
   info: {
@@ -568,6 +658,10 @@ export interface ApiEpisodioEpisodio extends Struct.CollectionTypeSchema {
   attributes: {
     anime: Schema.Attribute.Relation<'manyToOne', 'api::anime.anime'>;
     codigo: Schema.Attribute.String & Schema.Attribute.Unique;
+    comentarios: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::comentario.comentario'
+    >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1535,6 +1629,14 @@ export interface PluginUsersPermissionsUser
   attributes: {
     avatar: Schema.Attribute.Relation<'manyToOne', 'api::avatar.avatar'>;
     blocked: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    comentario_likes: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::comentario-like.comentario-like'
+    >;
+    comentarios: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::comentario.comentario'
+    >;
     confirmationToken: Schema.Attribute.String & Schema.Attribute.Private;
     confirmed: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     createdAt: Schema.Attribute.DateTime;
@@ -1601,6 +1703,8 @@ declare module '@strapi/strapi' {
       'admin::user': AdminUser;
       'api::anime.anime': ApiAnimeAnime;
       'api::avatar.avatar': ApiAvatarAvatar;
+      'api::comentario-like.comentario-like': ApiComentarioLikeComentarioLike;
+      'api::comentario.comentario': ApiComentarioComentario;
       'api::dislike.dislike': ApiDislikeDislike;
       'api::episodio.episodio': ApiEpisodioEpisodio;
       'api::favorito.favorito': ApiFavoritoFavorito;

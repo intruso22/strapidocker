@@ -113,6 +113,18 @@
       "relation": "manyToOne",
       "target": "api::plan.plan",
       "inversedBy": "users"
+    },
+    "comentarios": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::comentario.comentario",
+      "mappedBy": "autor"
+    },
+    "comentario_likes": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::comentario-like.comentario-like",
+      "mappedBy": "usuario"
     }
   }
 }

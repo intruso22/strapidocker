@@ -80,6 +80,12 @@
       "relation": "manyToMany",
       "target": "api::lista.lista",
       "mappedBy": "anime"
+    },
+    "comentarios": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::comentario.comentario",
+      "mappedBy": "anime"
     }
   }
 }

@@ -83,6 +83,12 @@
       "relation": "oneToMany",
       "target": "api::historico.historico",
       "mappedBy": "episodio"
+    },
+    "comentarios": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::comentario.comentario",
+      "mappedBy": "episodio"
     }
   }
 }

@@ -46,9 +46,19 @@ type UpdateSubscriptionInput = {
   endedAt?: Date | string | null;
 
   metadata?: Record<string, unknown> | null;
+
+  planId?: number;
+
+  priceId?: number;
 };
 
 const ACCESS_STATUSES: SubscriptionStatus[] = ['active', 'trialing', 'past_due'];
+
+const ACCESS_STATUS_PRIORITY: Record<string, number> = {
+  active: 3,
+  trialing: 2,
+  past_due: 1,
+};
 
 function normalizeDate(value: Date | string | null | undefined): string | null {
   if (!value) {
@@ -72,7 +82,6 @@ async function getFreePlan(strapi: any) {
   const plans = await strapi.documents('api::plan.plan').findMany({
     filters: {
       slug: 'free',
-
       active: true,
     },
 
@@ -82,7 +91,7 @@ async function getFreePlan(strapi: any) {
   const freePlan = plans?.[0] ?? null;
 
   if (!freePlan) {
-    throw new Error('Plano Free não encontrado.');
+    throw new Error('Plano Gratuito não encontrado.');
   }
 
   return freePlan;
@@ -162,7 +171,6 @@ export async function syncUserCurrentPlan(strapi: any, userId: number) {
 
     populate: {
       plan: true,
-
       price: true,
     },
 
@@ -171,9 +179,21 @@ export async function syncUserCurrentPlan(strapi: any, userId: number) {
     },
   });
 
-  const validSubscription = subscriptions.find(
-    (subscription: any) => ACCESS_STATUSES.includes(subscription.subscriptionStatus) && subscription.plan,
-  );
+  const subscriptionsWithAccess = subscriptions
+    .filter((subscription: any) => ACCESS_STATUSES.includes(subscription.subscriptionStatus) && subscription.plan)
+    .sort((first: any, second: any) => {
+      const firstPriority = ACCESS_STATUS_PRIORITY[first.subscriptionStatus] ?? 0;
+
+      const secondPriority = ACCESS_STATUS_PRIORITY[second.subscriptionStatus] ?? 0;
+
+      if (firstPriority !== secondPriority) {
+        return secondPriority - firstPriority;
+      }
+
+      return new Date(second.createdAt).getTime() - new Date(first.createdAt).getTime();
+    });
+
+  const validSubscription = subscriptionsWithAccess[0];
 
   if (validSubscription?.plan) {
     await setUserCurrentPlan(strapi, userId, validSubscription.plan);
@@ -191,24 +211,17 @@ export async function syncUserCurrentPlan(strapi: any, userId: number) {
 export async function activateSubscription(strapi: any, input: ActivateSubscriptionInput) {
   const {
     userId,
-
     planDocumentId,
-
     priceDocumentId,
-
     orderId,
     orderCode,
-
     provider,
-
     providerCustomerId,
-
     providerSubscriptionId,
 
     subscriptionStatus = 'active',
 
     currentPeriodStart,
-
     currentPeriodEnd,
 
     cancelAtPeriodEnd = false,
@@ -258,14 +271,6 @@ export async function activateSubscription(strapi: any, input: ActivateSubscript
     throw new Error('O Plan Price informado não pertence ao plano informado.');
   }
 
-  /**
-   * PRIMEIRO:
-   *
-   * Procura pelo orderId.
-   *
-   * É aqui que encontramos o registro
-   * pending criado antes do Checkout.
-   */
   let existingSubscription = orderId
     ? await strapi.db.query('api::subscription.subscription').findOne({
         where: {
@@ -274,35 +279,22 @@ export async function activateSubscription(strapi: any, input: ActivateSubscript
 
         populate: {
           user: true,
-
           plan: true,
-
           price: true,
         },
       })
     : null;
 
-  /**
-   * Fallback idempotente:
-   *
-   * Se o webhook vier novamente depois
-   * de já termos trocado checkout:...
-   * por sub_..., encontramos pelo
-   * providerSubscriptionId.
-   */
   if (!existingSubscription) {
     existingSubscription = await strapi.db.query('api::subscription.subscription').findOne({
       where: {
         provider,
-
         providerSubscriptionId,
       },
 
       populate: {
         user: true,
-
         plan: true,
-
         price: true,
       },
     });
@@ -311,13 +303,6 @@ export async function activateSubscription(strapi: any, input: ActivateSubscript
   let subscription: any;
 
   if (existingSubscription) {
-    /**
-     * Proteção adicional:
-     *
-     * O pedido pending precisa pertencer
-     * ao mesmo usuário presente na metadata
-     * assinada pela Stripe.
-     */
     if (existingSubscription.user?.id && existingSubscription.user.id !== userId) {
       throw new Error('O pedido pertence a outro usuário.');
     }
@@ -340,15 +325,6 @@ export async function activateSubscription(strapi: any, input: ActivateSubscript
 
         provider,
 
-        /**
-         * Aqui o placeholder:
-         *
-         * checkout:cs_...
-         *
-         * vira:
-         *
-         * sub_...
-         */
         providerSubscriptionId,
 
         providerCustomerId: providerCustomerId ?? existingSubscription.providerCustomerId ?? null,
@@ -369,10 +345,6 @@ export async function activateSubscription(strapi: any, input: ActivateSubscript
       },
     });
   } else {
-    /**
-     * Fallback para casos antigos ou
-     * assinaturas criadas fora desse Checkout.
-     */
     subscription = await strapi.db.query('api::subscription.subscription').create({
       data: {
         user: userId,
@@ -416,22 +388,16 @@ export async function activateSubscription(strapi: any, input: ActivateSubscript
 export async function updateSubscription(strapi: any, input: UpdateSubscriptionInput) {
   const {
     providerSubscriptionId,
-
     subscriptionStatus,
-
     providerCustomerId,
-
     currentPeriodStart,
-
     currentPeriodEnd,
-
     cancelAtPeriodEnd,
-
     canceledAt,
-
     endedAt,
-
     metadata,
+    planId,
+    priceId,
   } = input;
 
   const existingSubscription = await strapi.db.query('api::subscription.subscription').findOne({
@@ -441,9 +407,7 @@ export async function updateSubscription(strapi: any, input: UpdateSubscriptionI
 
     populate: {
       user: true,
-
       plan: true,
-
       price: true,
     },
   });
@@ -486,6 +450,14 @@ export async function updateSubscription(strapi: any, input: UpdateSubscriptionI
     data.metadata = metadata;
   }
 
+  if (planId !== undefined) {
+    data.plan = planId;
+  }
+
+  if (priceId !== undefined) {
+    data.price = priceId;
+  }
+
   const subscription = await strapi.db.query('api::subscription.subscription').update({
     where: {
       id: existingSubscription.id,
@@ -524,35 +496,19 @@ export async function markCancelAtPeriodEnd(strapi: any, providerSubscriptionId:
 }
 
 export async function markSubscriptionPastDue(strapi: any, providerSubscriptionId: string) {
-  const subscription = await strapi.db.query('api::subscription.subscription').findOne({
-    where: {
-      providerSubscriptionId,
-    },
+  return updateSubscription(strapi, {
+    providerSubscriptionId,
 
-    populate: {
-      user: true,
-    },
+    subscriptionStatus: 'past_due',
   });
+}
 
-  if (!subscription) {
-    throw new Error(`Subscription ${providerSubscriptionId} não encontrada.`);
-  }
+export async function markSubscriptionUnpaid(strapi: any, providerSubscriptionId: string) {
+  return updateSubscription(strapi, {
+    providerSubscriptionId,
 
-  const updated = await strapi.db.query('api::subscription.subscription').update({
-    where: {
-      id: subscription.id,
-    },
-
-    data: {
-      subscriptionStatus: 'past_due',
-    },
+    subscriptionStatus: 'unpaid',
   });
-
-  if (subscription.user?.id) {
-    await syncUserCurrentPlan(strapi, subscription.user.id);
-  }
-
-  return updated;
 }
 
 export async function expireSubscription(
@@ -560,39 +516,15 @@ export async function expireSubscription(
   providerSubscriptionId: string,
   endedAt: Date | string = new Date(),
 ) {
-  const subscription = await strapi.db.query('api::subscription.subscription').findOne({
-    where: {
-      providerSubscriptionId,
-    },
+  return updateSubscription(strapi, {
+    providerSubscriptionId,
 
-    populate: {
-      user: true,
-    },
+    subscriptionStatus: 'expired',
+
+    cancelAtPeriodEnd: false,
+
+    endedAt,
   });
-
-  if (!subscription) {
-    throw new Error(`Subscription ${providerSubscriptionId} não encontrada.`);
-  }
-
-  const updated = await strapi.db.query('api::subscription.subscription').update({
-    where: {
-      id: subscription.id,
-    },
-
-    data: {
-      subscriptionStatus: 'expired',
-
-      cancelAtPeriodEnd: false,
-
-      endedAt: normalizeDate(endedAt),
-    },
-  });
-
-  if (subscription.user?.id) {
-    await syncUserCurrentPlan(strapi, subscription.user.id);
-  }
-
-  return updated;
 }
 
 export async function cancelSubscription(
@@ -601,43 +533,15 @@ export async function cancelSubscription(
   canceledAt: Date | string = new Date(),
   endedAt?: Date | string | null,
 ) {
-  const subscription = await strapi.db.query('api::subscription.subscription').findOne({
-    where: {
-      providerSubscriptionId,
-    },
+  return updateSubscription(strapi, {
+    providerSubscriptionId,
 
-    populate: {
-      user: true,
-    },
+    subscriptionStatus: 'canceled',
+
+    cancelAtPeriodEnd: false,
+
+    canceledAt,
+
+    endedAt: endedAt ?? canceledAt,
   });
-
-  if (!subscription) {
-    throw new Error(`Subscription ${providerSubscriptionId} não encontrada.`);
-  }
-
-  const finalCanceledAt = normalizeDate(canceledAt);
-
-  const finalEndedAt = normalizeDate(endedAt ?? canceledAt);
-
-  const updated = await strapi.db.query('api::subscription.subscription').update({
-    where: {
-      id: subscription.id,
-    },
-
-    data: {
-      subscriptionStatus: 'canceled',
-
-      cancelAtPeriodEnd: false,
-
-      canceledAt: finalCanceledAt,
-
-      endedAt: finalEndedAt,
-    },
-  });
-
-  if (subscription.user?.id) {
-    await syncUserCurrentPlan(strapi, subscription.user.id);
-  }
-
-  return updated;
 }
