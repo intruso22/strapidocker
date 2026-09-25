@@ -443,6 +443,61 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiAberturaSugestaoAberturaSugestao
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'abertura_sugestaos';
+  info: {
+    displayName: 'AberturaSugestao';
+    pluralName: 'abertura-sugestaos';
+    singularName: 'abertura-sugestao';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    anime: Schema.Attribute.Relation<'manyToOne', 'api::anime.anime'>;
+    autor: Schema.Attribute.Relation<
+      'manyToOne',
+      'plugin::users-permissions.user'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    episodio: Schema.Attribute.Relation<'manyToOne', 'api::episodio.episodio'>;
+    estado: Schema.Attribute.Enumeration<
+      ['pendente', 'aprovada', 'rejeitada']
+    > &
+      Schema.Attribute.DefaultTo<'pendente'>;
+    fim: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    inicio: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::abertura-sugestao.abertura-sugestao'
+    > &
+      Schema.Attribute.Private;
+    observacao: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiAnimeAnime extends Struct.CollectionTypeSchema {
   collectionName: 'animes';
   info: {
@@ -454,6 +509,10 @@ export interface ApiAnimeAnime extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    abertura_sugestaos: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::abertura-sugestao.abertura-sugestao'
+    >;
     ano: Schema.Attribute.BigInteger;
     backdropUrl: Schema.Attribute.String;
     codigo: Schema.Attribute.String;
@@ -656,6 +715,10 @@ export interface ApiEpisodioEpisodio extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    abertura_sugestaos: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::abertura-sugestao.abertura-sugestao'
+    >;
     anime: Schema.Attribute.Relation<'manyToOne', 'api::anime.anime'>;
     codigo: Schema.Attribute.String & Schema.Attribute.Unique;
     comentarios: Schema.Attribute.Relation<
@@ -1627,6 +1690,10 @@ export interface PluginUsersPermissionsUser
     draftAndPublish: false;
   };
   attributes: {
+    abertura_sugestaos: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::abertura-sugestao.abertura-sugestao'
+    >;
     avatar: Schema.Attribute.Relation<'manyToOne', 'api::avatar.avatar'>;
     blocked: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     comentario_likes: Schema.Attribute.Relation<
@@ -1701,6 +1768,7 @@ declare module '@strapi/strapi' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
+      'api::abertura-sugestao.abertura-sugestao': ApiAberturaSugestaoAberturaSugestao;
       'api::anime.anime': ApiAnimeAnime;
       'api::avatar.avatar': ApiAvatarAvatar;
       'api::comentario-like.comentario-like': ApiComentarioLikeComentarioLike;

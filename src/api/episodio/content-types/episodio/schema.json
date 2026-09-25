@@ -89,6 +89,12 @@
       "relation": "oneToMany",
       "target": "api::comentario.comentario",
       "mappedBy": "episodio"
+    },
+    "abertura_sugestaos": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::abertura-sugestao.abertura-sugestao",
+      "mappedBy": "episodio"
     }
   }
 }

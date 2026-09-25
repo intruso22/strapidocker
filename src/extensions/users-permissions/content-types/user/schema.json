@@ -125,6 +125,12 @@
       "relation": "oneToMany",
       "target": "api::comentario-like.comentario-like",
       "mappedBy": "usuario"
+    },
+    "abertura_sugestaos": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::abertura-sugestao.abertura-sugestao",
+      "mappedBy": "autor"
     }
   }
 }

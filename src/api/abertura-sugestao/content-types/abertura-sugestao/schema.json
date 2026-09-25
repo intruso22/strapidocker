@@ -1,0 +1,55 @@
+{
+  "kind": "collectionType",
+  "collectionName": "abertura_sugestaos",
+  "info": {
+    "singularName": "abertura-sugestao",
+    "pluralName": "abertura-sugestaos",
+    "displayName": "AberturaSugestao"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "inicio": {
+      "type": "integer",
+      "required": true,
+      "min": 0
+    },
+    "fim": {
+      "type": "integer",
+      "required": true,
+      "min": 1
+    },
+    "observacao": {
+      "type": "string"
+    },
+    "estado": {
+      "type": "enumeration",
+      "default": "pendente",
+      "enum": [
+        "pendente",
+        "aprovada",
+        "rejeitada"
+      ]
+    },
+    "autor": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "abertura_sugestaos"
+    },
+    "episodio": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::episodio.episodio",
+      "inversedBy": "abertura_sugestaos"
+    },
+    "anime": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::anime.anime",
+      "inversedBy": "abertura_sugestaos"
+    }
+  }
+}
