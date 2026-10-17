@@ -92,6 +92,18 @@
       "relation": "oneToMany",
       "target": "api::abertura-sugestao.abertura-sugestao",
       "mappedBy": "anime"
+    },
+    "sliders": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::slider.slider",
+      "mappedBy": "anime"
+    },
+    "tituloRomanizado": {
+      "type": "string"
+    },
+    "tituloOriginal": {
+      "type": "string"
     }
   }
 }

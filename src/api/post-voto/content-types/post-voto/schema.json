@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "post_votos",
+  "info": {
+    "singularName": "post-voto",
+    "pluralName": "post-votos",
+    "displayName": "PostVoto"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "usuario": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "post_votos"
+    },
+    "post": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::post.post",
+      "inversedBy": "votos"
+    },
+    "opcao": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::post-opcao.post-opcao",
+      "inversedBy": "post_votos"
+    }
+  }
+}

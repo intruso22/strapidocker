@@ -1,0 +1,51 @@
+{
+  "kind": "collectionType",
+  "collectionName": "post_comentarios",
+  "info": {
+    "singularName": "post-comentario",
+    "pluralName": "post-comentarios",
+    "displayName": "Post Comentario"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "conteudo": {
+      "type": "text",
+      "required": true,
+      "maxLength": 1000
+    },
+    "autor": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "post_comentarios"
+    },
+    "post": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::post.post"
+    },
+    "parent": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::post-comentario.post-comentario",
+      "inversedBy": "respostas"
+    },
+    "respostas": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::post-comentario.post-comentario",
+      "mappedBy": "parent"
+    },
+    "editado": {
+      "type": "boolean",
+      "default": false
+    },
+    "deletado": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

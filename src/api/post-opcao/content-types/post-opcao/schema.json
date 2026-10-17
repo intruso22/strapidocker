@@ -1,0 +1,35 @@
+{
+  "kind": "collectionType",
+  "collectionName": "post_opcaos",
+  "info": {
+    "singularName": "post-opcao",
+    "pluralName": "post-opcaos",
+    "displayName": "PostOpcao"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "texto": {
+      "type": "string",
+      "required": true
+    },
+    "ordem": {
+      "type": "integer",
+      "required": true
+    },
+    "post": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::post.post",
+      "inversedBy": "opcoes"
+    },
+    "post_votos": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::post-voto.post-voto",
+      "mappedBy": "opcao"
+    }
+  }
+}

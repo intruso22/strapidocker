@@ -66,70 +66,153 @@
       "inversedBy": "users",
       "configurable": false
     },
-    "likes": {
-      "type": "relation",
-      "relation": "oneToMany",
-      "target": "api::like.like",
-      "mappedBy": "user"
+
+    "nomePerfil": {
+      "type": "string",
+      "maxLength": 50
     },
-    "historicos": {
-      "type": "relation",
-      "relation": "oneToMany",
-      "target": "api::historico.historico",
-      "mappedBy": "users_permissions_user"
+
+    "descricao": {
+      "type": "text",
+      "maxLength": 80
     },
-    "favoritos": {
-      "type": "relation",
-      "relation": "oneToMany",
-      "target": "api::favorito.favorito",
-      "mappedBy": "users_permissions_user"
+
+    "youtubeHandle": {
+      "type": "string",
+      "maxLength": 30
     },
-    "dislikes": {
-      "type": "relation",
-      "relation": "oneToMany",
-      "target": "api::dislike.dislike",
-      "mappedBy": "user"
+
+    "xUsername": {
+      "type": "string",
+      "maxLength": 15
     },
+
+    "instagramUsername": {
+      "type": "string",
+      "maxLength": 30
+    },
+
+    "discordInvite": {
+      "type": "string",
+      "maxLength": 100
+    },
+
+    "backdrop": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+
     "avatar": {
       "type": "relation",
       "relation": "manyToOne",
       "target": "api::avatar.avatar",
       "inversedBy": "users"
     },
+
+    "avatarPersonalizado": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+
+    "likes": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::like.like",
+      "mappedBy": "user"
+    },
+
+    "historicos": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::historico.historico",
+      "mappedBy": "users_permissions_user"
+    },
+
+    "favoritos": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::favorito.favorito",
+      "mappedBy": "users_permissions_user"
+    },
+
+    "dislikes": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::dislike.dislike",
+      "mappedBy": "user"
+    },
+
     "listas": {
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::lista.lista",
       "mappedBy": "usuario"
     },
+
     "subscriptions": {
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::subscription.subscription",
       "mappedBy": "user"
     },
+
     "currentPlan": {
       "type": "relation",
       "relation": "manyToOne",
       "target": "api::plan.plan",
       "inversedBy": "users"
     },
+
     "comentarios": {
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::comentario.comentario",
       "mappedBy": "autor"
     },
+
     "comentario_likes": {
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::comentario-like.comentario-like",
       "mappedBy": "usuario"
     },
+
     "abertura_sugestaos": {
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::abertura-sugestao.abertura-sugestao",
+      "mappedBy": "autor"
+    },
+
+    "posts": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::post.post",
+      "mappedBy": "autor"
+    },
+
+    "post_votos": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::post-voto.post-voto",
+      "mappedBy": "usuario"
+    },
+
+    "post_likes": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::post-like.post-like",
+      "mappedBy": "usuario"
+    },
+
+    "post_comentarios": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::post-comentario.post-comentario",
       "mappedBy": "autor"
     }
   }

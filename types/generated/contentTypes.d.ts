@@ -536,10 +536,13 @@ export interface ApiAnimeAnime extends Struct.CollectionTypeSchema {
     novo: Schema.Attribute.String;
     posterUrl: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
+    sliders: Schema.Attribute.Relation<'oneToMany', 'api::slider.slider'>;
     slug: Schema.Attribute.UID;
     temp: Schema.Attribute.BigInteger;
     tipo: Schema.Attribute.String;
     titulo: Schema.Attribute.String;
+    tituloOriginal: Schema.Attribute.String;
+    tituloRomanizado: Schema.Attribute.String;
     tmdbId: Schema.Attribute.Integer & Schema.Attribute.Unique;
     totalEpisodios: Schema.Attribute.Integer;
     updatedAt: Schema.Attribute.DateTime;
@@ -1150,6 +1153,242 @@ export interface ApiPlanPlan extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiPostComentarioPostComentario
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'post_comentarios';
+  info: {
+    displayName: 'Post Comentario';
+    pluralName: 'post-comentarios';
+    singularName: 'post-comentario';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    autor: Schema.Attribute.Relation<
+      'manyToOne',
+      'plugin::users-permissions.user'
+    >;
+    conteudo: Schema.Attribute.Text &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 1000;
+      }>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    deletado: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    editado: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::post-comentario.post-comentario'
+    > &
+      Schema.Attribute.Private;
+    parent: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::post-comentario.post-comentario'
+    >;
+    post: Schema.Attribute.Relation<'manyToOne', 'api::post.post'>;
+    publishedAt: Schema.Attribute.DateTime;
+    respostas: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::post-comentario.post-comentario'
+    >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiPostLikePostLike extends Struct.CollectionTypeSchema {
+  collectionName: 'post_likes';
+  info: {
+    displayName: 'PostLike';
+    pluralName: 'post-likes';
+    singularName: 'post-like';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::post-like.post-like'
+    > &
+      Schema.Attribute.Private;
+    post: Schema.Attribute.Relation<'manyToOne', 'api::post.post'>;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    usuario: Schema.Attribute.Relation<
+      'manyToOne',
+      'plugin::users-permissions.user'
+    >;
+  };
+}
+
+export interface ApiPostOpcaoPostOpcao extends Struct.CollectionTypeSchema {
+  collectionName: 'post_opcaos';
+  info: {
+    displayName: 'PostOpcao';
+    pluralName: 'post-opcaos';
+    singularName: 'post-opcao';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::post-opcao.post-opcao'
+    > &
+      Schema.Attribute.Private;
+    ordem: Schema.Attribute.Integer & Schema.Attribute.Required;
+    post: Schema.Attribute.Relation<'manyToOne', 'api::post.post'>;
+    post_votos: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::post-voto.post-voto'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    texto: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiPostVotoPostVoto extends Struct.CollectionTypeSchema {
+  collectionName: 'post_votos';
+  info: {
+    displayName: 'PostVoto';
+    pluralName: 'post-votos';
+    singularName: 'post-voto';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::post-voto.post-voto'
+    > &
+      Schema.Attribute.Private;
+    opcao: Schema.Attribute.Relation<'manyToOne', 'api::post-opcao.post-opcao'>;
+    post: Schema.Attribute.Relation<'manyToOne', 'api::post.post'>;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    usuario: Schema.Attribute.Relation<
+      'manyToOne',
+      'plugin::users-permissions.user'
+    >;
+  };
+}
+
+export interface ApiPostPost extends Struct.CollectionTypeSchema {
+  collectionName: 'posts';
+  info: {
+    displayName: 'Post';
+    pluralName: 'posts';
+    singularName: 'post';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    autor: Schema.Attribute.Relation<
+      'manyToOne',
+      'plugin::users-permissions.user'
+    >;
+    comentarios: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::post-comentario.post-comentario'
+    >;
+    conteudo: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    editado: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    encerrada: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    encerraEm: Schema.Attribute.DateTime;
+    fixado: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    imagem: Schema.Attribute.Media<'images'>;
+    likes: Schema.Attribute.Relation<'oneToMany', 'api::post-like.post-like'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::post.post'> &
+      Schema.Attribute.Private;
+    opcoes: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::post-opcao.post-opcao'
+    >;
+    permiteComentarios: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<true>;
+    publicado: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    publishedAt: Schema.Attribute.DateTime;
+    tipo: Schema.Attribute.Enumeration<['normal', 'enquete']>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    votos: Schema.Attribute.Relation<'oneToMany', 'api::post-voto.post-voto'>;
+  };
+}
+
+export interface ApiSliderSlider extends Struct.CollectionTypeSchema {
+  collectionName: 'sliders';
+  info: {
+    displayName: 'Slider';
+    pluralName: 'sliders';
+    singularName: 'slider';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    anime: Schema.Attribute.Relation<'manyToOne', 'api::anime.anime'>;
+    ativo: Schema.Attribute.Boolean;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    descricaoCompleta: Schema.Attribute.Text;
+    descricaoCurta: Schema.Attribute.Text;
+    imagemFundo: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::slider.slider'
+    > &
+      Schema.Attribute.Private;
+    nome: Schema.Attribute.String;
+    ordem: Schema.Attribute.Integer;
+    posterPersonalizado: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    textoBotao: Schema.Attribute.String;
+    tituloPersonalizado: Schema.Attribute.Text;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiSubscriptionSubscription
   extends Struct.CollectionTypeSchema {
   collectionName: 'subscriptions';
@@ -1695,6 +1934,8 @@ export interface PluginUsersPermissionsUser
       'api::abertura-sugestao.abertura-sugestao'
     >;
     avatar: Schema.Attribute.Relation<'manyToOne', 'api::avatar.avatar'>;
+    avatarPersonalizado: Schema.Attribute.Media<'images'>;
+    backdrop: Schema.Attribute.Media<'images'>;
     blocked: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     comentario_likes: Schema.Attribute.Relation<
       'oneToMany',
@@ -1710,6 +1951,14 @@ export interface PluginUsersPermissionsUser
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     currentPlan: Schema.Attribute.Relation<'manyToOne', 'api::plan.plan'>;
+    descricao: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 80;
+      }>;
+    discordInvite: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 100;
+      }>;
     dislikes: Schema.Attribute.Relation<'oneToMany', 'api::dislike.dislike'>;
     email: Schema.Attribute.Email &
       Schema.Attribute.Required &
@@ -1721,6 +1970,10 @@ export interface PluginUsersPermissionsUser
       'oneToMany',
       'api::historico.historico'
     >;
+    instagramUsername: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 30;
+      }>;
     likes: Schema.Attribute.Relation<'oneToMany', 'api::like.like'>;
     listas: Schema.Attribute.Relation<'oneToMany', 'api::lista.lista'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
@@ -1729,11 +1982,28 @@ export interface PluginUsersPermissionsUser
       'plugin::users-permissions.user'
     > &
       Schema.Attribute.Private;
+    nomePerfil: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 50;
+      }>;
     password: Schema.Attribute.Password &
       Schema.Attribute.Private &
       Schema.Attribute.SetMinMaxLength<{
         minLength: 6;
       }>;
+    post_comentarios: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::post-comentario.post-comentario'
+    >;
+    post_likes: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::post-like.post-like'
+    >;
+    post_votos: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::post-voto.post-voto'
+    >;
+    posts: Schema.Attribute.Relation<'oneToMany', 'api::post.post'>;
     provider: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     resetPasswordToken: Schema.Attribute.String & Schema.Attribute.Private;
@@ -1753,6 +2023,14 @@ export interface PluginUsersPermissionsUser
       Schema.Attribute.Unique &
       Schema.Attribute.SetMinMaxLength<{
         minLength: 3;
+      }>;
+    xUsername: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 15;
+      }>;
+    youtubeHandle: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 30;
       }>;
   };
 }
@@ -1786,6 +2064,12 @@ declare module '@strapi/strapi' {
       'api::plan-feature.plan-feature': ApiPlanFeaturePlanFeature;
       'api::plan-price.plan-price': ApiPlanPricePlanPrice;
       'api::plan.plan': ApiPlanPlan;
+      'api::post-comentario.post-comentario': ApiPostComentarioPostComentario;
+      'api::post-like.post-like': ApiPostLikePostLike;
+      'api::post-opcao.post-opcao': ApiPostOpcaoPostOpcao;
+      'api::post-voto.post-voto': ApiPostVotoPostVoto;
+      'api::post.post': ApiPostPost;
+      'api::slider.slider': ApiSliderSlider;
       'api::subscription.subscription': ApiSubscriptionSubscription;
       'api::view.view': ApiViewView;
       'plugin::content-releases.release': PluginContentReleasesRelease;

@@ -1,0 +1,85 @@
+{
+  "kind": "collectionType",
+  "collectionName": "posts",
+  "info": {
+    "singularName": "post",
+    "pluralName": "posts",
+    "displayName": "Post"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "conteudo": {
+      "type": "string"
+    },
+    "tipo": {
+      "type": "enumeration",
+      "enum": [
+        "normal",
+        "enquete"
+      ]
+    },
+    "autor": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "posts"
+    },
+    "imagem": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "publicado": {
+      "type": "boolean",
+      "default": true
+    },
+    "editado": {
+      "type": "boolean",
+      "default": false
+    },
+    "fixado": {
+      "type": "boolean",
+      "default": false
+    },
+    "opcoes": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::post-opcao.post-opcao",
+      "mappedBy": "post"
+    },
+    "votos": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::post-voto.post-voto",
+      "mappedBy": "post"
+    },
+    "likes": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::post-like.post-like",
+      "mappedBy": "post"
+    },
+    "comentarios": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::post-comentario.post-comentario",
+      "mappedBy": "post"
+    },
+    "permiteComentarios": {
+      "type": "boolean",
+      "default": true
+    },
+    "encerrada": {
+      "type": "boolean",
+      "default": false
+    },
+    "encerraEm": {
+      "type": "datetime"
+    }
+  }
+}
