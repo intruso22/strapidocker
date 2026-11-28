@@ -1,0 +1,36 @@
+services:
+  strapi:
+    container_name: strapi-app
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_CLIENT: postgres
+      DATABASE_HOST: strapiDB
+      DATABASE_PORT: 5432
+      DATABASE_NAME: strapi
+      DATABASE_USERNAME: strapi
+      DATABASE_PASSWORD: Alan@breno3103
+      DATABASE_SSL: 'false'
+      NODE_ENV: production
+    volumes:
+      - ./public/uploads:/opt/app/public/uploads
+    ports:
+      - '1337:1337'
+    depends_on:
+      - strapiDB
+    command: ['npm', 'run', 'start']
+
+  strapiDB:
+    container_name: strapi-postgres
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: strapi
+      POSTGRES_USER: strapi
+      POSTGRES_PASSWORD: Alan@breno3103
+    volumes:
+      - strapi-data:/var/lib/postgresql/data
+
+volumes:
+  strapi-data:
